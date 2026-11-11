@@ -32,6 +32,7 @@ function imwasim_document_title(string $title): string {
         'software-architecture-guide' => 'Software Architecture Guide: Scalable Systems | Wasim Arshad',
         'ai-impact-on-software-development' => 'AI Impact on Software Development: 2026 Guide | Wasim Arshad',
         'software-testing-strategies' => 'Software Testing Strategies: Practical Guide | Wasim Arshad',
+        'what-is-a-software-factory' => 'What Is a Software Factory? Practical Guide | Wasim Arshad',
     ];
     $slug = get_post_field('post_name', get_queried_object_id());
     return $titles[$slug] ?? $title;
@@ -50,6 +51,7 @@ function imwasim_social_meta(): void {
         'software-architecture-guide' => 'https://imwasim.com/img/blog/software-architecture-editorial.webp',
         'ai-impact-on-software-development' => 'https://imwasim.com/img/blog/ai-software-development-editorial.webp',
         'software-testing-strategies' => 'https://imwasim.com/img/blog/software-testing-team.webp',
+        'what-is-a-software-factory' => 'https://imwasim.com/img/blog/software-factory-team.webp',
     ];
     $slug = $is_article ? get_post_field('post_name', get_queried_object_id()) : '';
     $image = $article_images[$slug] ?? 'https://imwasim.com/img/muhammad-wasim-arshad-720.webp';
@@ -266,6 +268,12 @@ function imwasim_faq_schema(): void {
             ['@type' => 'Question', 'name' => 'What is a software testing strategy?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'A software testing strategy is a risk-based plan describing what a team will verify, at which testing layer, in which environment, with what data and automation, and which evidence is required before and after release.']],
             ['@type' => 'Question', 'name' => 'How many end-to-end tests should a project have?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'There is no universal number. Keep enough end-to-end tests to protect valuable cross-system journeys, while testing most rules and edge cases through faster component and integration tests.']],
             ['@type' => 'Question', 'name' => 'What should a team automate first?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Automate stable, repeated, high-value checks that produce clear results. Use human judgment for exploratory testing, usability assessment, and investigation.']],
+        ],
+        'what-is-a-software-factory' => [
+            ['@type' => 'Question', 'name' => 'What is a software factory?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'A software factory is an operating model that combines reusable blueprints, self-service development platforms, automated delivery pipelines, built-in quality and security controls, and production feedback to make software delivery repeatable and measurable.']],
+            ['@type' => 'Question', 'name' => 'Is a software factory the same as a CI/CD pipeline?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. CI/CD is one production line inside the factory. A software factory also includes product intake, service templates, developer environments, governance, observability, support, ownership, and continuous improvement.']],
+            ['@type' => 'Question', 'name' => 'Does a software factory remove developer autonomy?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'A well-designed software factory standardizes repeated delivery concerns while leaving product teams responsible for domain design and business decisions. Teams can leave the standard path when a documented exception is justified.']],
+            ['@type' => 'Question', 'name' => 'How should a software factory be measured?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Measure outcomes such as lead time, deployment frequency, change failure rate, recovery time, developer wait time, platform adoption, security findings, and service reliability instead of counting pipelines or tools.']],
         ],
     ];
     $slug = get_post_field('post_name', get_queried_object_id());

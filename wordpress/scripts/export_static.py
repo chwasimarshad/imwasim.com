@@ -21,6 +21,7 @@ ARTICLE_SLUGS = (
     "software-architecture-guide",
     "ai-impact-on-software-development",
     "software-testing-strategies",
+    "what-is-a-software-factory",
 )
 
 PAGES = {
@@ -153,6 +154,7 @@ def write_support_files() -> None:
 - [Software Architecture: A Practical Guide to Scalable and Maintainable Systems](https://imwasim.com/blog/software-architecture-guide/): A practical, visual guide to software architecture principles, quality attributes, scalable system design, architecture patterns, trade-offs, C4 diagrams, and ADRs.
 - [AI Impact on Software Development: How Engineering Is Changing](https://imwasim.com/blog/ai-impact-on-software-development/): An original, visual guide to AI-assisted software development, developer productivity, coding, testing, architecture, DevOps, engineering skills, risk, and software quality.
 - [Software Testing Strategies: Building Confidence Without Slowing Delivery](https://imwasim.com/blog/software-testing-strategies/): A practical guide to risk-based testing, unit, integration, contract, end-to-end, security, performance, and production verification.
+- [What Is a Software Factory? A Practical Guide to Repeatable Delivery](https://imwasim.com/blog/what-is-a-software-factory/): A practical guide to software factory architecture, reusable delivery paths, platform engineering, automated quality gates, DevSecOps, and measurable feedback.
 """,
         encoding="utf-8",
     )

@@ -34,6 +34,12 @@
                 <figcaption>A useful testing strategy turns release decisions into evidence the whole team can understand.</figcaption>
             </figure>
             <nav class="toc" aria-label="Article contents"><strong>In this article</strong><ol><li><a href="#risk">Risk-based testing</a></li><li><a href="#layers">Testing layers</a></li><li><a href="#quality">Quality attributes</a></li><li><a href="#pipeline">Delivery feedback</a></li><li><a href="#production">Production verification</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+            <?php elseif (is_single('what-is-a-software-factory')) : ?>
+            <figure class="article-lead-media">
+                <img src="/img/blog/software-factory-team.webp" width="1536" height="1024" alt="Software engineers operating a shared automated delivery platform" decoding="async" fetchpriority="high">
+                <figcaption>A software factory connects reusable engineering paths, automated controls, and production feedback into one delivery system.</figcaption>
+            </figure>
+            <nav class="toc" aria-label="Article contents"><strong>In this article</strong><ol><li><a href="#definition">Definition</a></li><li><a href="#parts">Core components</a></li><li><a href="#flow">How work flows</a></li><li><a href="#people">People and autonomy</a></li><li><a href="#metrics">Measures that matter</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
             <?php endif; ?>
             <div class="article-content"><?php the_content(); ?></div>
         </div>

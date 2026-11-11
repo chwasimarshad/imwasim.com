@@ -6,6 +6,24 @@ if (!defined('ABSPATH')) {
     exit(1);
 }
 
+function imwasim_set_article_dates(int $post_id, string $local_date): void {
+    global $wpdb;
+    $gmt_date = get_gmt_from_date($local_date);
+    $wpdb->update(
+        $wpdb->posts,
+        [
+            'post_date' => $local_date,
+            'post_date_gmt' => $gmt_date,
+            'post_modified' => $local_date,
+            'post_modified_gmt' => $gmt_date,
+        ],
+        ['ID' => $post_id],
+        ['%s', '%s', '%s', '%s'],
+        ['%d']
+    );
+    clean_post_cache($post_id);
+}
+
 $title = 'Model Context Protocol (MCP): The Missing Link for AI Agents';
 $slug = 'model-context-protocol-mcp-introduction';
 $excerpt = 'A visual and technical guide to Model Context Protocol, AI agents, MCP clients and servers, tool calling, context engineering, and secure AI automation.';
@@ -180,6 +198,7 @@ if (is_wp_error($post_id)) {
     fwrite(STDERR, $post_id->get_error_message() . "\n");
     exit(1);
 }
+imwasim_set_article_dates((int) $post_id, '2026-10-05 06:59:10');
 
 $category = term_exists('AI Architecture', 'category');
 if (!$category) {
@@ -436,6 +455,7 @@ if (is_wp_error($architecture_post_id)) {
     fwrite(STDERR, $architecture_post_id->get_error_message() . "\n");
     exit(1);
 }
+imwasim_set_article_dates((int) $architecture_post_id, '2026-10-05 06:59:11');
 
 $architecture_category = term_exists('Software Architecture', 'category');
 if (!$architecture_category) {
@@ -574,6 +594,7 @@ if (is_wp_error($ai_development_post_id)) {
     fwrite(STDERR, $ai_development_post_id->get_error_message() . "\n");
     exit(1);
 }
+imwasim_set_article_dates((int) $ai_development_post_id, '2026-10-05 06:59:11');
 
 $ai_development_category = term_exists('AI Engineering', 'category');
 if (!$ai_development_category) {
@@ -680,6 +701,7 @@ if (is_wp_error($testing_post_id)) {
     fwrite(STDERR, $testing_post_id->get_error_message() . "\n");
     exit(1);
 }
+imwasim_set_article_dates((int) $testing_post_id, '2026-10-05 06:59:11');
 $testing_category = term_exists('Software Engineering', 'category');
 if (!$testing_category) {
     $testing_category = wp_insert_term('Software Engineering', 'category', ['slug' => 'software-engineering']);
@@ -691,6 +713,122 @@ wp_set_post_tags($testing_post_id, ['Software Testing', 'Testing Strategy', 'Tes
 update_post_meta($testing_post_id, 'rank_math_title', 'Software Testing Strategies: Practical Guide | Wasim Arshad');
 update_post_meta($testing_post_id, 'rank_math_description', $testing_excerpt);
 update_post_meta($testing_post_id, 'rank_math_focus_keyword', 'software testing strategies');
+
+$factory_title = 'What Is a Software Factory? A Practical Guide to Repeatable Delivery';
+$factory_slug = 'what-is-a-software-factory';
+$factory_excerpt = 'Learn how a software factory uses platform engineering, reusable blueprints, CI/CD, security controls, and production feedback to deliver software at scale.';
+$factory_content = <<<'HTML'
+<p>The phrase <em>software factory</em> can sound like a promise to manufacture applications on an assembly line. That comparison is useful only up to a point. Software is not stamped from identical parts, and good engineers are not interchangeable operators. The real value lies in making the repeated parts of delivery predictable, so teams can spend more attention on the product decisions that are actually different.</p>
+
+<div class="answer-box"><p><strong>A software factory is an operating model for repeatable software delivery.</strong> It combines reusable application blueprints, self-service developer tooling, automated build and release pipelines, built-in security and quality controls, and production feedback. Product teams still design the solution; the factory gives them a proven path from idea to running service.</p></div>
+
+<h2 id="definition">A system, not a toolchain</h2>
+
+<p>I think of a software factory as the production system around the code. A repository, CI server, cloud account, or internal developer portal can be part of it, but none is the factory by itself. The useful boundary runs from product intake and architecture through development, verification, release, operation, and learning.</p>
+
+<p>This is where software factories overlap with DevOps and platform engineering. DevOps establishes shared ownership and short feedback loops. Platform engineering turns common capabilities into a product that developers can consume through self-service. The <a href="https://tag-app-delivery.cncf.io/wgs/platforms/glossary/" rel="noopener">CNCF platform glossary</a> describes platform engineering as designing, building, operating, and evolving that platform. A software factory connects the platform to an explicit, measurable delivery process.</p>
+
+<h2 id="parts">What belongs in a software factory?</h2>
+
+<p>A practical factory usually contains six connected capabilities:</p>
+
+<ul>
+<li><strong>Product intake:</strong> a lightweight way to define the outcome, owner, risk, data classification, and service-level expectations before implementation begins.</li>
+<li><strong>Reusable blueprints:</strong> service templates, approved libraries, infrastructure modules, reference architectures, and default observability. They encode decisions a team should not have to rediscover.</li>
+<li><strong>Developer workspace:</strong> consistent local or cloud environments, source control, dependency management, secrets handling, and fast feedback.</li>
+<li><strong>Automated verification:</strong> builds, tests, code analysis, dependency checks, policy evaluation, and artifact provenance executed on every relevant change.</li>
+<li><strong>Progressive delivery:</strong> repeatable promotion through environments, feature flags, canaries, approvals where risk requires them, and a tested rollback path.</li>
+<li><strong>Operational feedback:</strong> logs, traces, metrics, service objectives, incidents, customer signals, and cost data returned to teams and platform owners.</li>
+</ul>
+
+<figure class="article-inline-media">
+<img src="/img/blog/software-factory-flow.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Software factory flow connecting product ideas, reusable blueprints, source code, automated verification, secure deployment, and production feedback">
+<figcaption>The factory is a closed learning loop: production evidence improves the next blueprint, control, and product decision.</figcaption>
+</figure>
+
+<h2 id="flow">How work moves through the factory</h2>
+
+<p>Suppose a team needs a new API. Instead of opening tickets with several infrastructure groups, an engineer selects an approved service blueprint. The factory creates the repository, pipeline, runtime configuration, security baseline, dashboards, and ownership metadata. The first commit already has a route to production.</p>
+
+<p>Each change then produces evidence. Unit and integration tests check behaviour. Static analysis, dependency scanning, and policy rules check known risks. The pipeline creates an immutable artifact, records its provenance, deploys it progressively, and watches service health. If a control fails, the engineer receives an actionable explanation near the change rather than a spreadsheet weeks later. NIST’s <a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="noopener">Secure Software Development Framework</a> is useful here because it treats security as work integrated throughout the lifecycle.</p>
+
+<h2 id="people">Standardize the road, not the destination</h2>
+
+<p>The common failure is to turn a factory into a central approval department. That recreates queues behind a modern interface. Another failure is to mandate one template for every workload, including systems with genuinely different constraints.</p>
+
+<p>A better design offers a well-supported default path and a clear exception process. The platform team owns the developer experience and reusable capabilities. Product teams own domain behaviour, architecture decisions, tests, and production outcomes. Security and operations specialists contribute controls and patterns that run automatically. Humans spend their judgment on unusual risk, not repeated setup.</p>
+
+<figure class="article-inline-media">
+<img src="/img/blog/software-factory-evidence.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Engineers reviewing automated quality gates, security checks, deployment health, and delivery performance">
+<figcaption>Automation should surface evidence for decisions. It should not hide risk behind a green pipeline.</figcaption>
+</figure>
+
+<h2 id="metrics">Measure flow and outcomes</h2>
+
+<p>Counting pipelines or templates tells you that tooling exists; it does not tell you that delivery improved. Track lead time, deployment frequency, change failure rate, recovery time, reliability, security findings, platform adoption, and developer wait time. Google Cloud’s <a href="https://cloud.google.com/architecture/devops" rel="noopener">DORA capabilities guidance</a> connects continuous delivery, maintainability, and operational practices to software delivery performance.</p>
+
+<p>Pair those measures with qualitative feedback. Where do engineers still copy configuration by hand? Which control produces false alarms? How long does a new service take to become observable and supportable? The answers reveal the next constraint more reliably than a tool inventory.</p>
+
+<h2 id="start">How to start without building a platform empire</h2>
+
+<p>Choose one common product type and map its journey from request to production. Find the delays, manual handoffs, and recurring defects. Build one thin path that removes the most expensive friction: perhaps an API template with CI, security checks, deployment, telemetry, and ownership included. Run it with a willing product team, measure the result, and improve it before expanding.</p>
+
+<p>Treat every blueprint as a maintained product. Publish its purpose, supported versions, escape hatches, and owner. AWS’s <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/enterprise-blueprint-factory/introduction.html" rel="noopener">Enterprise Blueprint Factory guidance</a> shows the same principle for governed infrastructure templates: creation, validation, publishing, distribution, and consumption form one lifecycle.</p>
+
+<p>The best software factory is rarely the one with the most automation. It is the one teams voluntarily use because the safe route is also the quickest route, and because every release teaches the organization how to make the next one better.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>Is a software factory the same as a CI/CD pipeline?</h3>
+<p>No. CI/CD is one production line inside the factory. The broader model includes intake, templates, environments, governance, observability, ownership, and improvement.</p>
+
+<h3>Does a software factory reduce developer autonomy?</h3>
+<p>It should reduce repeated setup, not engineering judgment. Teams use supported defaults for common concerns and retain responsibility for domain design and justified exceptions.</p>
+
+<h3>Can a small organization use this approach?</h3>
+<p>Yes. A small factory may be a repository template, one reliable pipeline, managed infrastructure modules, and shared telemetry. The principle is repeatability, not organizational size.</p>
+
+<h3>What should be automated first?</h3>
+<p>Automate the repeated step that creates the largest delay or risk, then prove the improvement with one product team before widening the scope.</p>
+
+<div class="article-sources">
+<h2>References and further reading</h2>
+<ul>
+<li><a href="https://tag-app-delivery.cncf.io/wgs/platforms/glossary/" rel="noopener">CNCF TAG App Delivery: Platforms glossary</a></li>
+<li><a href="https://cloud.google.com/architecture/devops" rel="noopener">Google Cloud: DORA DevOps capabilities</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/final" rel="noopener">NIST SP 800-218: Secure Software Development Framework</a></li>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/enterprise-blueprint-factory/introduction.html" rel="noopener">AWS: Building an Enterprise Blueprint Factory</a></li>
+</ul>
+</div>
+HTML;
+
+$factory_existing = get_page_by_path($factory_slug, OBJECT, 'post');
+$factory_post_id = wp_insert_post(wp_slash([
+    'ID' => $factory_existing ? $factory_existing->ID : 0,
+    'post_title' => $factory_title,
+    'post_name' => $factory_slug,
+    'post_excerpt' => $factory_excerpt,
+    'post_content' => $factory_content,
+    'post_status' => 'publish',
+    'post_type' => 'post',
+    'post_author' => 1,
+]), true);
+if (is_wp_error($factory_post_id)) {
+    fwrite(STDERR, $factory_post_id->get_error_message() . "\n");
+    exit(1);
+}
+imwasim_set_article_dates((int) $factory_post_id, '2026-11-12 01:10:16');
+$factory_category = term_exists('Software Engineering', 'category');
+if (!$factory_category) {
+    $factory_category = wp_insert_term('Software Engineering', 'category', ['slug' => 'software-engineering']);
+}
+if (!is_wp_error($factory_category)) {
+    wp_set_post_categories($factory_post_id, [(int) $factory_category['term_id']]);
+}
+wp_set_post_tags($factory_post_id, ['Software Factory', 'Platform Engineering', 'DevOps', 'DevSecOps', 'CI/CD', 'Developer Experience', 'Software Delivery', 'Internal Developer Platform']);
+update_post_meta($factory_post_id, 'rank_math_title', 'What Is a Software Factory? Practical Guide | Wasim Arshad');
+update_post_meta($factory_post_id, 'rank_math_description', $factory_excerpt);
+update_post_meta($factory_post_id, 'rank_math_focus_keyword', 'what is a software factory');
 
 update_option('blogname', 'Wasim Arshad | Architecture, AI & Engineering Leadership');
 update_option('blogdescription', 'Practical writing about AI agents, software architecture, intelligent automation, and engineering leadership.');
@@ -711,3 +849,4 @@ echo "Seeded article #{$post_id}: {$title}\n";
 echo "Seeded article #{$architecture_post_id}: {$architecture_title}\n";
 echo "Seeded article #{$ai_development_post_id}: {$ai_development_title}\n";
 echo "Seeded article #{$testing_post_id}: {$testing_title}\n";
+echo "Seeded article #{$factory_post_id}: {$factory_title}\n";
