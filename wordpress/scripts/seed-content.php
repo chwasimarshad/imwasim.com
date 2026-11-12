@@ -853,7 +853,7 @@ $fable_content = <<<'HTML'
 <h2 id="process">How Fable 5.2 works in practice</h2>
 
 <figure class="article-inline-media diagram-media">
-<div class="diagram-scroll"><img src="/img/blog/fable-5-2-workflow.svg" width="2200" height="1200" loading="lazy" decoding="async" alt="Fable 5.2 workflow from request and context through safeguards, adaptive reasoning, orchestration, tools, verification, synthesis, and human review"></div>
+<div class="diagram-scroll"><img src="/img/blog/fable-5-2-workflow.svg?v=2" width="2200" height="1200" loading="lazy" decoding="async" alt="Fable 5.2 workflow from request and context through safeguards, adaptive reasoning, orchestration, tools, verification, synthesis, and human review"></div>
 <figcaption>Fable 5.2 is most useful as a controlled reasoning loop, not an unlimited autonomous process.</figcaption>
 </figure>
 

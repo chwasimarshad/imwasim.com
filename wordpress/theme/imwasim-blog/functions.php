@@ -53,7 +53,7 @@ function imwasim_social_meta(): void {
         'ai-impact-on-software-development' => 'https://imwasim.com/img/blog/ai-software-development-editorial.webp',
         'software-testing-strategies' => 'https://imwasim.com/img/blog/software-testing-team.webp',
         'what-is-a-software-factory' => 'https://imwasim.com/img/blog/software-factory-team.webp',
-        'claude-fable-5-2' => 'https://imwasim.com/img/blog/fable-5-2-orchestration.webp',
+        'claude-fable-5-2' => 'https://imwasim.com/img/blog/fable-5-2-orchestration.webp?v=2',
     ];
     $slug = $is_article ? get_post_field('post_name', get_queried_object_id()) : '';
     $image = $article_images[$slug] ?? 'https://imwasim.com/img/muhammad-wasim-arshad-720.webp';
