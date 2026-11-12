@@ -33,6 +33,7 @@ function imwasim_document_title(string $title): string {
         'ai-impact-on-software-development' => 'AI Impact on Software Development: 2026 Guide | Wasim Arshad',
         'software-testing-strategies' => 'Software Testing Strategies: Practical Guide | Wasim Arshad',
         'what-is-a-software-factory' => 'What Is a Software Factory? Practical Guide | Wasim Arshad',
+        'claude-fable-5-2' => 'Claude Fable 5.2: Benchmarks & Comparison | Wasim Arshad',
     ];
     $slug = get_post_field('post_name', get_queried_object_id());
     return $titles[$slug] ?? $title;
@@ -52,6 +53,7 @@ function imwasim_social_meta(): void {
         'ai-impact-on-software-development' => 'https://imwasim.com/img/blog/ai-software-development-editorial.webp',
         'software-testing-strategies' => 'https://imwasim.com/img/blog/software-testing-team.webp',
         'what-is-a-software-factory' => 'https://imwasim.com/img/blog/software-factory-team.webp',
+        'claude-fable-5-2' => 'https://imwasim.com/img/blog/fable-5-2-orchestration.webp',
     ];
     $slug = $is_article ? get_post_field('post_name', get_queried_object_id()) : '';
     $image = $article_images[$slug] ?? 'https://imwasim.com/img/muhammad-wasim-arshad-720.webp';
@@ -274,6 +276,12 @@ function imwasim_faq_schema(): void {
             ['@type' => 'Question', 'name' => 'Is a software factory the same as a CI/CD pipeline?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. CI/CD is one production line inside the factory. A software factory also includes product intake, service templates, developer environments, governance, observability, support, ownership, and continuous improvement.']],
             ['@type' => 'Question', 'name' => 'Does a software factory remove developer autonomy?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'A well-designed software factory standardizes repeated delivery concerns while leaving product teams responsible for domain design and business decisions. Teams can leave the standard path when a documented exception is justified.']],
             ['@type' => 'Question', 'name' => 'How should a software factory be measured?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Measure outcomes such as lead time, deployment frequency, change failure rate, recovery time, developer wait time, platform adoption, security findings, and service reliability instead of counting pipelines or tools.']],
+        ],
+        'claude-fable-5-2' => [
+            ['@type' => 'Question', 'name' => 'Is Fable 5.2 better than Fable 5.1?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Anthropic reports higher results across its major technical benchmarks, faster generation, and lower standard token prices. Existing prompts and agent harnesses should still be regression-tested because the model’s behavior has changed.']],
+            ['@type' => 'Question', 'name' => 'Is Fable 5.2 better than GPT-6 Astra?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Not for every workload. Fable leads several Anthropic-reported tests, while Astra offers its own tool and computer-use ecosystem. The better choice depends on task quality, latency, integration, governance, and cost in your environment.']],
+            ['@type' => 'Question', 'name' => 'How much does Fable 5.2 cost?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Standard API pricing is $8 per million input tokens and $40 per million output tokens. Anthropic also offers caching and a faster premium tier.']],
+            ['@type' => 'Question', 'name' => 'What is the best use of Fable 5.2?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Its strongest role is high-effort technical work such as architecture analysis, complex debugging, research synthesis, migration planning, scientific reasoning, and orchestrating smaller agents or tools.']],
         ],
     ];
     $slug = get_post_field('post_name', get_queried_object_id());

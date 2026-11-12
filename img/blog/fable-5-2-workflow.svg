@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1200" viewBox="0 0 2200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">How Claude Fable 5.2 processes a long-running agentic task</title>
+  <desc id="desc">A request passes through safeguards and adaptive thinking. Fable plans the work, chooses a direct, advisor, or orchestrator role, uses tools and subagents, verifies evidence, and synthesizes a report. Failed verification returns to planning, while user steering is appended to the next turn.</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#172033" flood-opacity=".10"/></filter>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 12 6 0 12Z" fill="#5686c5"/></marker>
+    <marker id="arrowMint" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 12 6 0 12Z" fill="#2f9679"/></marker>
+    <marker id="arrowCoral" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 12 6 0 12Z" fill="#c26767"/></marker>
+    <style>
+      .title{font:800 48px Inter,Arial,sans-serif;fill:#243247;letter-spacing:-1.5px}.subtitle{font:500 23px Inter,Arial,sans-serif;fill:#65738a}.step{font:800 18px Inter,Arial,sans-serif;fill:#5d6c84;letter-spacing:2px}.label{font:800 30px Inter,Arial,sans-serif;fill:#243247}.body{font:500 19px Inter,Arial,sans-serif;fill:#526178}.small{font:700 16px Inter,Arial,sans-serif;fill:#526178}.pill{font:750 16px Inter,Arial,sans-serif;fill:#243247}.node{stroke:#fff;stroke-width:2;filter:url(#shadow)}.line{fill:none;stroke:#5686c5;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowBlue)}.line-mint{fill:none;stroke:#2f9679;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowMint)}.line-coral{fill:none;stroke:#c26767;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 12;marker-end:url(#arrowCoral)}.flow{stroke-dasharray:16 12;animation:flow 2.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+    </style>
+  </defs>
+  <rect width="2200" height="1200" rx="44" fill="#fbfcff"/>
+  <circle cx="80" cy="90" r="6" fill="#c9d7eb"/><circle cx="112" cy="90" r="6" fill="#d9cfee"/><circle cx="144" cy="90" r="6" fill="#c9eadf"/>
+  <text class="title" x="110" y="170">How Fable 5.2 works on an agentic task</text>
+  <text class="subtitle" x="110" y="215">A practical inference flow — from request and safeguards to delegated work, verification, and a reviewed result</text>
+
+  <path class="line flow" d="M420 415H510"/><path class="line flow" d="M850 415H940"/><path class="line flow" d="M1280 415H1370"/>
+  <path class="line-mint flow" d="M1710 415H1800"/>
+
+  <g transform="translate(90 300)">
+    <rect class="node" width="330" height="230" rx="30" fill="#DBEAFE"/>
+    <text class="step" x="32" y="48">01 / INPUT</text><text class="label" x="32" y="91">Request + context</text>
+    <text class="body" x="32" y="132">Goal, files, tools, prior turns</text><text class="body" x="32" y="163">and the newest user steering</text>
+    <rect x="32" y="184" width="178" height="32" rx="16" fill="#fff" opacity=".72"/><text class="pill" x="51" y="206">up to 1M tokens</text>
+  </g>
+  <g transform="translate(510 300)">
+    <rect class="node" width="340" height="230" rx="30" fill="#FCE7F3"/>
+    <text class="step" x="32" y="48">02 / BOUNDARY</text><text class="label" x="32" y="91">Validate + safeguard</text>
+    <text class="body" x="32" y="132">Prefix integrity, permissions,</text><text class="body" x="32" y="163">policy and misuse classifiers</text>
+    <rect x="32" y="184" width="142" height="32" rx="16" fill="#fff" opacity=".72"/><text class="pill" x="51" y="206">allow or refuse</text>
+  </g>
+  <g transform="translate(940 300)">
+    <rect class="node" width="340" height="230" rx="30" fill="#EDE9FE"/>
+    <text class="step" x="32" y="48">03 / REASONING</text><text class="label" x="32" y="91">Adaptive thinking</text>
+    <text class="body" x="32" y="132">Effort controls depth, latency,</text><text class="body" x="32" y="163">tool calls and token use</text>
+    <g transform="translate(32 184)"><rect width="52" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="16" y="22">low</text><rect x="60" width="76" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="76" y="22">medium</text><rect x="144" width="56" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="157" y="22">high</text><rect x="208" width="68" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="222" y="22">xhigh</text></g>
+  </g>
+  <g transform="translate(1370 300)">
+    <rect class="node" width="340" height="230" rx="30" fill="#D1FAE5"/>
+    <text class="step" x="32" y="48">04 / PLAN</text><text class="label" x="32" y="91">Choose a work mode</text>
+    <text class="body" x="32" y="132">Solve directly, advise another</text><text class="body" x="32" y="163">model, or orchestrate agents</text>
+    <g transform="translate(32 184)"><rect width="76" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="16" y="22">direct</text><rect x="84" width="88" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="100" y="22">advisor</text><rect x="180" width="118" height="32" rx="16" fill="#fff" opacity=".76"/><text class="pill" x="195" y="22">orchestrator</text></g>
+  </g>
+  <g transform="translate(1800 300)">
+    <rect class="node" width="310" height="230" rx="30" fill="#FFF1D6"/>
+    <text class="step" x="32" y="48">05 / EXECUTE</text><text class="label" x="32" y="91">Tools + subagents</text>
+    <text class="body" x="32" y="132">Code, search, terminal, files,</text><text class="body" x="32" y="163">specialists and parallel tasks</text>
+    <circle cx="56" cy="201" r="15" fill="#e2a950"/><circle cx="103" cy="201" r="15" fill="#708fd3"/><circle cx="150" cy="201" r="15" fill="#65ad91"/><path d="M71 201H88M118 201H135" stroke="#65738a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <path class="line-mint flow" d="M1955 530V650H1500"/>
+  <path class="line-mint flow" d="M1370 765H1050"/>
+
+  <g transform="translate(1370 650)">
+    <rect class="node" width="500" height="230" rx="30" fill="#E1F5EF"/>
+    <text class="step" x="32" y="48">06 / VERIFY</text><text class="label" x="32" y="91">Check evidence</text>
+    <text class="body" x="32" y="132">Run tests, inspect outputs, compare</text><text class="body" x="32" y="163">sources and confirm constraints</text>
+    <g transform="translate(32 188)"><circle cx="14" cy="0" r="14" fill="#2f9679"/><path d="M7 0l5 5 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text class="small" x="40" y="6">evidence before confidence</text></g>
+  </g>
+  <g transform="translate(710 650)">
+    <rect class="node" width="340" height="230" rx="30" fill="#DBEAFE"/>
+    <text class="step" x="32" y="48">07 / SYNTHESIZE</text><text class="label" x="32" y="91">Result + report</text>
+    <text class="body" x="32" y="132">Integrate findings, disclose limits,</text><text class="body" x="32" y="163">and produce a usable handoff</text>
+    <path d="M33 202H130M33 217H205M221 202H300" stroke="#5686c5" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+  </g>
+  <g transform="translate(160 650)">
+    <rect class="node" width="420" height="230" rx="30" fill="#F3F4F6"/>
+    <text class="step" x="32" y="48">08 / HUMAN LOOP</text><text class="label" x="32" y="91">Review or steer</text>
+    <text class="body" x="32" y="132">Accept the result, narrow the scope,</text><text class="body" x="32" y="163">or append a new instruction</text>
+    <rect x="32" y="188" width="250" height="32" rx="16" fill="#fff"/><text class="pill" x="49" y="210">steering starts a new turn</text>
+  </g>
+  <path class="line flow" d="M710 765H580"/>
+
+  <path class="line-coral" d="M1500 880V1000H1110V535"/><text class="small" x="1200" y="980" fill="#a54f4f">evidence fails → revise the plan</text>
+  <path class="line" d="M160 765H95V1035H255V530"/><text class="small" x="110" y="1084">new user instruction is appended to context</text>
+
+  <g transform="translate(1560 1000)"><rect width="540" height="82" rx="24" fill="#fff" stroke="#dbe4f0" stroke-width="2"/><circle cx="42" cy="41" r="14" fill="#7c68b5"/><text class="small" x="72" y="35">Always-on adaptive thinking</text><text class="body" x="72" y="61">Effort is the main control for cost, depth and autonomy.</text></g>
+</svg>

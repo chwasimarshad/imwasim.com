@@ -73,7 +73,7 @@
 <p>Before choosing tools, identify what could hurt users or the business. A pricing error, lost payment, privacy breach, inaccessible workflow, and slightly misaligned icon do not deserve the same testing investment. Rank scenarios by impact, likelihood, detectability, and how easily the failure can be reversed.</p>
 <p>This creates a useful conversation between product, engineering, security, and operations. Critical flows receive deeper coverage and stronger release gates. Low-risk presentation changes may need a component check and focused review. Risk-based testing keeps quality work proportional instead of applying the same checklist to every change.</p>
 <figure class="article-inline-media">
-<img src="/img/blog/risk-based-testing-loop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A software release passing through functional, security, performance, and production verification in a continuous feedback loop"><figcaption>A release earns confidence through several kinds of evidence, selected according to risk.</figcaption></figure>
+<img decoding="async" src="/img/blog/risk-based-testing-loop.webp" width="1600" height="900" loading="lazy" alt="A software release passing through functional, security, performance, and production verification in a continuous feedback loop"><figcaption>A release earns confidence through several kinds of evidence, selected according to risk.</figcaption></figure>
 <h2 id="layers">Build a balanced testing portfolio</h2>
 <p>The familiar <a href="https://martinfowler.com/bliki/TestPyramid.html" rel="noopener">test pyramid</a> remains a useful starting point: keep many checks close to the code and fewer tests at the broad user-interface level. I treat it as an economic model rather than a fixed ratio. Fast tests give precise feedback cheaply. Broad tests cover real integration paths but cost more to run, diagnose, and maintain.</p>
 <ul>
@@ -83,7 +83,7 @@
 <li><strong>End-to-end tests</strong> protect a small number of valuable user journeys across the deployed system. Keep them focused. Repeating every edge case through the browser creates cost without better diagnosis.</li>
 </ul>
 <figure class="article-inline-media">
-<img src="/img/blog/testing-strategy-layers.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Three testing layers with many fast component checks, fewer service integrations, and a small number of complete user journeys"><figcaption>Use broad coverage at the fast lower layers and a smaller set of carefully chosen complete journeys.</figcaption></figure>
+<img decoding="async" src="/img/blog/testing-strategy-layers.webp" width="1600" height="900" loading="lazy" alt="Three testing layers with many fast component checks, fewer service integrations, and a small number of complete user journeys"><figcaption>Use broad coverage at the fast lower layers and a smaller set of carefully chosen complete journeys.</figcaption></figure>
 <h2 id="quality">Test the qualities users notice in production</h2>
 <p>Functional correctness is only part of software quality. A checkout that returns the right result in five seconds is still a poor checkout. Add performance tests around explicit latency and throughput objectives. Exercise timeouts, retries, idempotency, failover, recovery, and degraded dependencies. Verify accessibility with automation and human review.</p>
 <p>Security testing belongs throughout delivery. Static analysis and dependency checks provide quick feedback, while threat modelling, targeted dynamic testing, and penetration testing cover different risks. The <a href="https://www.nist.gov/publications/secure-software-development-framework-ssdf-version-11-recommendations-mitigating-risk" rel="noopener">NIST Secure Software Development Framework</a> integrates secure practices into the lifecycle, and the <a href="https://wstg.owasp.org/" rel="noopener">OWASP Web Security Testing Guide</a> provides detailed web testing scenarios.</p>
@@ -116,22 +116,22 @@
             <div class="section-heading"><div><p class="eyebrow">// Keep exploring</p><h2 id="related-articles-title">Related articles</h2></div><p>More practical architecture and AI guidance.</p></div>
             <div class="related-grid">
                                 <article class="related-card">
+                    <p class="related-card__meta">Artificial Intelligence · 6 min read</p>
+                    <h3><a href="/blog/claude-fable-5-2/">Claude Fable 5.2: How It Works, Benchmarks and Model Comparison</a></h3>
+                    <p>A practical look at Claude Fable 5.2, how it works, pricing, benchmarks, and comparisons with Fable 5.1, GPT-6 Astra, DeepSeek, and Kimi.</p>
+                    <a class="related-card__link" href="/blog/claude-fable-5-2/" aria-label="Read Claude Fable 5.2: How It Works, Benchmarks and Model Comparison">Read article <span aria-hidden="true">↗</span></a>
+                </article>
+                                <article class="related-card">
+                    <p class="related-card__meta">Software Engineering · 5 min read</p>
+                    <h3><a href="/blog/what-is-a-software-factory/">What Is a Software Factory? A Practical Guide to Repeatable Delivery</a></h3>
+                    <p>Learn how a software factory uses platform engineering, reusable blueprints, CI/CD, security controls, and production feedback to deliver software at scale.</p>
+                    <a class="related-card__link" href="/blog/what-is-a-software-factory/" aria-label="Read What Is a Software Factory? A Practical Guide to Repeatable Delivery">Read article <span aria-hidden="true">↗</span></a>
+                </article>
+                                <article class="related-card">
                     <p class="related-card__meta">Artificial Intelligence · 7 min read</p>
                     <h3><a href="/blog/what-is-jev-typesafe-ai-system-one-model/">What Is Jev, TypeSafe AI’s System One Model?</a></h3>
                     <p>Learn what Jev is, how TypeSafe AI’s System One model works, and how typed decisions, probabilities, and confidence fit into software workflows.</p>
                     <a class="related-card__link" href="/blog/what-is-jev-typesafe-ai-system-one-model/" aria-label="Read What Is Jev, TypeSafe AI’s System One Model?">Read article <span aria-hidden="true">↗</span></a>
-                </article>
-                                <article class="related-card">
-                    <p class="related-card__meta">AI Engineering · 6 min read</p>
-                    <h3><a href="/blog/ai-impact-on-software-development/">AI Impact on Software Development: How Engineering Is Changing</a></h3>
-                    <p>Explore how AI is changing software development, developer productivity, coding, testing, architecture, DevOps, engineering skills, and software quality.</p>
-                    <a class="related-card__link" href="/blog/ai-impact-on-software-development/" aria-label="Read AI Impact on Software Development: How Engineering Is Changing">Read article <span aria-hidden="true">↗</span></a>
-                </article>
-                                <article class="related-card">
-                    <p class="related-card__meta">Software Architecture · 11 min read</p>
-                    <h3><a href="/blog/software-architecture-guide/">Software Architecture: A Practical Guide to Scalable and Maintainable Systems</a></h3>
-                    <p>Learn how to design scalable, secure, reliable, and maintainable software architecture using practical principles, patterns, trade-offs, and ADRs.</p>
-                    <a class="related-card__link" href="/blog/software-architecture-guide/" aria-label="Read Software Architecture: A Practical Guide to Scalable and Maintainable Systems">Read article <span aria-hidden="true">↗</span></a>
                 </article>
                             </div>
         </div>

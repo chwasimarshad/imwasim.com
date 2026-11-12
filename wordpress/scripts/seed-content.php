@@ -830,6 +830,134 @@ update_post_meta($factory_post_id, 'rank_math_title', 'What Is a Software Factor
 update_post_meta($factory_post_id, 'rank_math_description', $factory_excerpt);
 update_post_meta($factory_post_id, 'rank_math_focus_keyword', 'what is a software factory');
 
+$fable_slug = 'claude-fable-5-2';
+$fable_title = 'Claude Fable 5.2: How It Works, Benchmarks and Model Comparison';
+$fable_excerpt = 'A practical look at Claude Fable 5.2, how it works, pricing, benchmarks, and comparisons with Fable 5.1, GPT-6 Astra, DeepSeek, and Kimi.';
+$fable_content = <<<'HTML'
+<p>Claude Fable 5.2 arrived with the sort of benchmark chart that makes the AI industry stop scrolling. Yet the interesting part is not simply that another frontier model has moved a few numbers upward. Anthropic is positioning Fable 5.2 as a technical adviser and orchestrator: a model for problems that are difficult to frame, expensive to get wrong, or too broad for one linear coding session.</p>
+
+<div class="answer-box"><p><strong>In brief:</strong> Claude Fable 5.2 is Anthropic’s highest-capability model for open-ended technical work. It combines a one-million-token context window, adaptive reasoning, tool use, and multi-agent coordination. It is usually best reserved for architecture, research, debugging, migration planning, and other work where deeper judgment can justify higher cost.</p></div>
+
+<h2 id="definition">What is Claude Fable 5.2?</h2>
+
+<p><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">Anthropic released Fable 5.2 on November 9, 2026</a>. Fable and Mythos use the same underlying model, although Fable includes additional cyber and biological safeguards. The model accepts text and images, supports up to one million tokens of context, and can produce as many as 128,000 output tokens. Adaptive thinking is always active, while an effort setting controls how long and deeply it reasons.</p>
+
+<p>This is not Anthropic’s suggested default for every prompt. The company describes Opus 5.5 as the everyday workhorse and Fable as the specialist to call when the task is unusually demanding. That distinction matters. A model can be technically stronger while still being the wrong economic choice for summaries, small edits, or routine application code.</p>
+
+<h2 id="trend">Why Fable 5.2 is getting attention</h2>
+
+<p>Three themes dominate the early discussion. First, Anthropic reports large gains on difficult coding, terminal, research, and automation tests. Second, teams are interested in using one powerful model to plan work and delegate bounded tasks to cheaper agents. Third, developers are testing how its extra autonomy behaves inside real repositories rather than clean benchmark environments.</p>
+
+<p>That last point produces a more useful conversation than “which model won?” Anthropic’s own <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" rel="noopener">prompting guidance</a> warns that broad ownership instructions can increase output tokens by 70–80 percent and encourage unsolicited changes. It also notes that subagents can dominate cost and that low effort may stop before a task is fully resolved. In other words, capability does not remove the need for a well-designed harness.</p>
+
+<h2 id="process">How Fable 5.2 works in practice</h2>
+
+<figure class="article-inline-media diagram-media">
+<div class="diagram-scroll"><img src="/img/blog/fable-5-2-workflow.svg" width="2200" height="1200" loading="lazy" decoding="async" alt="Fable 5.2 workflow from request and context through safeguards, adaptive reasoning, orchestration, tools, verification, synthesis, and human review"></div>
+<figcaption>Fable 5.2 is most useful as a controlled reasoning loop, not an unlimited autonomous process.</figcaption>
+</figure>
+
+<p>A request first enters with its working context: repository state, documents, tool definitions, constraints, and success criteria. Safety checks determine which actions are allowed. Adaptive thinking then spends a variable reasoning budget on decomposing the problem and choosing a route.</p>
+
+<p>For a focused question, the model may answer directly. For a difficult engineering decision, it can behave as an adviser: compare options, identify missing evidence, and challenge assumptions. For a broad implementation, it can act as an orchestrator, assigning narrow jobs to tools or subagents and bringing their results back into one plan. The essential step is verification. Tests, source citations, tool results, and repository diffs should feed back into the reasoning loop before a final answer is produced. Human review remains the boundary for consequential decisions.</p>
+
+<h2 id="comparison">Fable 5.2 compared with current frontier models</h2>
+
+<p>The following snapshot uses the providers’ published API documentation. Prices are standard list prices per million tokens at the time of writing; caching, high-speed tiers, and long-context surcharges can change the actual bill.</p>
+
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>Model</th><th>Context / max output</th><th>Input / output</th><th>Reasoning and modality</th><th>Practical fit</th></tr></thead>
+<tbody>
+<tr><td>Fable 5.2</td><td>1M / 128K</td><td>$8 / $40</td><td>Adaptive; text + image</td><td>Hard open-ended technical work, advice, orchestration</td></tr>
+<tr><td>Fable 5.1</td><td>1M / 128K</td><td>$10 / $50</td><td>Adaptive; text + image</td><td>Legacy baseline; migrate after regression testing</td></tr>
+<tr><td>GPT-6 Astra</td><td>1.05M / 128K</td><td>$10 / $50</td><td>Low to max effort; text + image</td><td>Tool-rich reasoning, computer use, research, documents</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>1M / 384K</td><td>$0.30 / $1.20 peak</td><td>Thinking; text + image</td><td>Cost-sensitive, high-volume agent workloads</td></tr>
+<tr><td>Kimi K3.1 Pro</td><td>1.048M / up to 1.048M</td><td>$2 / $10</td><td>Always thinking; text, image + video</td><td>Open-weight long-context and multimodal work</td></tr>
+</tbody></table></div>
+
+<p>DeepSeek publishes half-price off-peak rates, while Astra applies higher pricing when input crosses 272,000 tokens. Kimi and DeepSeek publish open weights; Fable and Astra are closed services. None of these facts alone predicts cost per completed task. Retries, cache hits, tool calls, reasoning effort, and the quality of your evaluation suite matter more than a price row viewed in isolation.</p>
+
+<figure class="article-inline-media">
+<img src="/img/blog/fable-5-2-model-comparison.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Engineers comparing five AI models using capability, latency, cost, and governance evidence">
+<figcaption>A useful model comparison begins with the workload and evidence, not a universal leaderboard.</figcaption>
+</figure>
+
+<h2 id="benchmarks">What the benchmark numbers do—and do not—say</h2>
+
+<p>Anthropic’s launch report supplies one directly comparable set for Fable 5.2, Fable 5.1, and GPT-6 Astra. These are provider-reported results at specified effort settings, not independent guarantees.</p>
+
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>Benchmark</th><th>Fable 5.2</th><th>Fable 5.1</th><th>GPT-6 Astra</th></tr></thead>
+<tbody>
+<tr><td>FrontierCode 2.0</td><td>49.1%</td><td>32.4%</td><td>42.8%</td></tr>
+<tr><td>FrontierSWE v2</td><td>69.9%</td><td>56.3%</td><td>65.5%</td></tr>
+<tr><td>AutomationBench</td><td>51.4%</td><td>31.4%</td><td>41.4%</td></tr>
+<tr><td>Terminal-Bench Science</td><td>74.6%</td><td>52.6%</td><td>68.1%</td></tr>
+<tr><td>Humanity’s Last Exam, tools</td><td>74.2%</td><td>65.6%</td><td>57.2%</td></tr>
+</tbody></table></div>
+
+<p>The direction is clear: Fable 5.2 substantially improves on 5.1 in Anthropic’s harness and often leads Astra there. It would be misleading to paste DeepSeek or Kimi scores from different providers into the same table. Prompts, tools, sampling, scaffolding, and grading can change the result. A ten-task evaluation drawn from your own architecture reviews, migrations, incidents, and coding changes will tell you more about production fit.</p>
+
+<h2 id="choice">Which model should you choose?</h2>
+
+<p>Choose Fable 5.2 when the problem is ambiguous, the context is large, and a strong plan can prevent costly rework. Use Fable 5.1 only where an existing workflow has not yet been qualified for migration. Astra is a credible alternative when OpenAI’s tool ecosystem, computer use, or document workflows are central. DeepSeek is compelling when throughput and price dominate, provided its deployment and governance model fit your organization. Kimi deserves evaluation when open weights, very long outputs, native multimodality, or self-hosting flexibility matter.</p>
+
+<p>I would not begin by replacing every model. Put Fable at the decision point: architecture critique, incident diagnosis, migration strategy, or agent supervision. Let cheaper models execute well-specified work. Log token use, tool calls, latency, changed files, test outcomes, reviewer corrections, and total cost. Then promote the model based on completed-task quality rather than impressive prose.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>Is Fable 5.2 better than Fable 5.1?</h3>
+<p>Anthropic reports higher results across its major technical benchmarks, faster generation, and lower standard token prices. Existing prompts and agent harnesses should still be regression-tested because the model’s behavior has changed.</p>
+
+<h3>Is Fable 5.2 better than GPT-6 Astra?</h3>
+<p>Not for every workload. Fable leads several Anthropic-reported tests, while Astra offers its own tool and computer-use ecosystem. The better choice depends on task quality, latency, integration, governance, and cost in your environment.</p>
+
+<h3>How much does Fable 5.2 cost?</h3>
+<p>Standard API pricing is $8 per million input tokens and $40 per million output tokens. Anthropic also offers caching and a faster premium tier.</p>
+
+<h3>What is the best use of Fable 5.2?</h3>
+<p>Its strongest role is high-effort technical work: architecture analysis, complex debugging, research synthesis, migration planning, scientific reasoning, and orchestrating smaller agents or tools.</p>
+
+<div class="article-sources">
+<h2>References and further reading</h2>
+<ul>
+<li><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" rel="noopener">Anthropic: Introducing Claude Fable and Mythos 5.2</a></li>
+<li><a href="https://platform.claude.com/docs/en/models/fable-5-2/overview" rel="noopener">Anthropic API: Fable 5.2 model overview</a></li>
+<li><a href="https://developers.openai.com/api/docs/models/gpt-6-astra" rel="noopener">OpenAI API: GPT-6 Astra</a></li>
+<li><a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noopener">DeepSeek API pricing and model specifications</a></li>
+<li><a href="https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart" rel="noopener">Kimi K3.1 Pro quickstart</a></li>
+</ul>
+</div>
+HTML;
+
+$fable_existing = get_page_by_path($fable_slug, OBJECT, 'post');
+$fable_post_id = wp_insert_post(wp_slash([
+    'ID' => $fable_existing ? $fable_existing->ID : 0,
+    'post_title' => $fable_title,
+    'post_name' => $fable_slug,
+    'post_excerpt' => $fable_excerpt,
+    'post_content' => $fable_content,
+    'post_status' => 'publish',
+    'post_type' => 'post',
+    'post_author' => 1,
+]), true);
+if (is_wp_error($fable_post_id)) {
+    fwrite(STDERR, $fable_post_id->get_error_message() . "\n");
+    exit(1);
+}
+imwasim_set_article_dates((int) $fable_post_id, '2026-11-13 02:05:00');
+$fable_category = term_exists('Artificial Intelligence', 'category');
+if (!$fable_category) {
+    $fable_category = wp_insert_term('Artificial Intelligence', 'category', ['slug' => 'artificial-intelligence']);
+}
+if (!is_wp_error($fable_category)) {
+    wp_set_post_categories($fable_post_id, [(int) $fable_category['term_id']]);
+}
+wp_set_post_tags($fable_post_id, ['Claude Fable 5.2', 'Fable 5.2', 'GPT-6 Astra', 'DeepSeek V4.1 Flash', 'Kimi K3.1 Pro', 'AI Models', 'AI Agents', 'LLM Comparison']);
+update_post_meta($fable_post_id, 'rank_math_title', 'Claude Fable 5.2: Benchmarks & Comparison | Wasim Arshad');
+update_post_meta($fable_post_id, 'rank_math_description', $fable_excerpt);
+update_post_meta($fable_post_id, 'rank_math_focus_keyword', 'Claude Fable 5.2');
+
 update_option('blogname', 'Wasim Arshad | Architecture, AI & Engineering Leadership');
 update_option('blogdescription', 'Practical writing about AI agents, software architecture, intelligent automation, and engineering leadership.');
 update_option('timezone_string', 'Asia/Karachi');
@@ -850,3 +978,4 @@ echo "Seeded article #{$architecture_post_id}: {$architecture_title}\n";
 echo "Seeded article #{$ai_development_post_id}: {$ai_development_title}\n";
 echo "Seeded article #{$testing_post_id}: {$testing_title}\n";
 echo "Seeded article #{$factory_post_id}: {$factory_title}\n";
+echo "Seeded article #{$fable_post_id}: {$fable_title}\n";

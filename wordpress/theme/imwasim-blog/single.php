@@ -40,6 +40,12 @@
                 <figcaption>A software factory connects reusable engineering paths, automated controls, and production feedback into one delivery system.</figcaption>
             </figure>
             <nav class="toc" aria-label="Article contents"><strong>In this article</strong><ol><li><a href="#definition">Definition</a></li><li><a href="#parts">Core components</a></li><li><a href="#flow">How work flows</a></li><li><a href="#people">People and autonomy</a></li><li><a href="#metrics">Measures that matter</a></li><li><a href="#start">How to start</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+            <?php elseif (is_single('claude-fable-5-2')) : ?>
+            <figure class="article-lead-media">
+                <img src="/img/blog/fable-5-2-orchestration.webp" width="1536" height="1024" alt="Senior engineer orchestrating several AI workstreams for a complex technical project" decoding="async" fetchpriority="high">
+                <figcaption>Fable 5.2 is designed for problems where planning, delegation, evidence, and technical judgment matter more than a quick response.</figcaption>
+            </figure>
+            <nav class="toc" aria-label="Article contents"><strong>In this article</strong><ol><li><a href="#definition">What Fable 5.2 is</a></li><li><a href="#trend">Why it is trending</a></li><li><a href="#process">How it works</a></li><li><a href="#comparison">Model comparison</a></li><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#choice">Which model to choose</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
             <?php endif; ?>
             <div class="article-content"><?php the_content(); ?></div>
         </div>
