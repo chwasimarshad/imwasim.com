@@ -15,8 +15,8 @@
   <text class="title" x="110" y="170">How Fable 5.2 works on an agentic task</text>
   <text class="subtitle" x="110" y="215">A practical inference flow — from request and safeguards to delegated work, verification, and a reviewed result</text>
 
-  <path class="line flow" d="M420 415H510"/><path class="line flow" d="M850 415H940"/><path class="line flow" d="M1280 415H1370"/>
-  <path class="line-mint flow" d="M1710 415H1800"/>
+  <path class="line flow" d="M434 415H492"/><path class="line flow" d="M864 415H922"/><path class="line flow" d="M1294 415H1352"/>
+  <path class="line-mint flow" d="M1724 415H1782"/>
 
   <g transform="translate(90 300)">
     <rect class="node" width="330" height="230" rx="30" fill="#DBEAFE"/>
@@ -49,8 +49,8 @@
     <circle cx="56" cy="201" r="15" fill="#e2a950"/><circle cx="103" cy="201" r="15" fill="#708fd3"/><circle cx="150" cy="201" r="15" fill="#65ad91"/><path d="M71 201H88M118 201H135" stroke="#65738a" stroke-width="4" stroke-linecap="round"/>
   </g>
 
-  <path class="line-mint flow" d="M1955 530V650H1500"/>
-  <path class="line-mint flow" d="M1370 765H1050"/>
+  <path class="line-mint flow" d="M1955 544V590Q1955 610 1935 610H1750Q1730 610 1730 630V636"/>
+  <path class="line-mint flow" d="M1356 765H1068"/>
 
   <g transform="translate(1370 650)">
     <rect class="node" width="500" height="230" rx="30" fill="#E1F5EF"/>
@@ -70,10 +70,10 @@
     <text class="body" x="32" y="132">Accept the result, narrow the scope,</text><text class="body" x="32" y="163">or append a new instruction</text>
     <rect x="32" y="188" width="250" height="32" rx="16" fill="#fff"/><text class="pill" x="49" y="210">steering starts a new turn</text>
   </g>
-  <path class="line flow" d="M710 765H580"/>
+  <path class="line flow" d="M696 765H598"/>
 
-  <path class="line-coral" d="M1500 880V1000H1110V535"/><text class="small" x="1200" y="980" fill="#a54f4f">evidence fails → revise the plan</text>
-  <path class="line" d="M160 765H95V1035H255V530"/><text class="small" x="110" y="1084">new user instruction is appended to context</text>
+  <path class="line-coral" d="M1720 894V930H1900V570H1460V548"/><text class="small" x="1510" y="970" fill="#a54f4f">evidence fails → revise the plan</text>
+  <path class="line" d="M146 765H62V415H72"/><text class="small" x="78" y="1010">new user instruction is appended to context</text>
 
   <g transform="translate(1560 1000)"><rect width="540" height="82" rx="24" fill="#fff" stroke="#dbe4f0" stroke-width="2"/><circle cx="42" cy="41" r="14" fill="#7c68b5"/><text class="small" x="72" y="35">Always-on adaptive thinking</text><text class="body" x="72" y="61">Effort is the main control for cost, depth and autonomy.</text></g>
 </svg>
