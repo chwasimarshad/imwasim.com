@@ -958,6 +958,128 @@ update_post_meta($fable_post_id, 'rank_math_title', 'Claude Fable 5.2: Benchmark
 update_post_meta($fable_post_id, 'rank_math_description', $fable_excerpt);
 update_post_meta($fable_post_id, 'rank_math_focus_keyword', 'Claude Fable 5.2');
 
+$ontology_slug = 'ontology-in-ai-legacy-systems';
+$ontology_title = 'Ontology in AI: How Legacy Systems Become Agent-Ready';
+$ontology_excerpt = 'Learn how ontology in AI gives legacy systems shared meaning, powers GraphRAG and agents, and enables zero-ETL graph analysis with PuppyGraph.';
+$ontology_content = <<<'HTML'
+<p>Most legacy systems do not suffer from a shortage of data. They suffer from a shortage of shared meaning. One application calls a company an account, another calls it a customer, and a third stores the same organization as a party. People reconcile those differences from experience. An AI agent sees three unrelated labels unless we give it a reliable map.</p>
+
+<div class="answer-box"><p><strong>Ontology in AI</strong> is an explicit model of the concepts, relationships, rules, and vocabulary in a domain. It tells an AI system what a customer, order, product, supplier, or policy means—and how those things are allowed to connect. For a legacy estate, an ontology can provide this semantic layer without requiring a big-bang application rewrite.</p></div>
+
+<h2 id="definition">What is an ontology in AI?</h2>
+
+<p>An ontology describes a domain in machine-readable terms. It may define classes such as <em>Customer</em> and <em>Product</em>, relationships such as <em>PLACED</em> and <em>SUPPLIED_BY</em>, and constraints that distinguish a valid relationship from a plausible-sounding invention. The <a href="https://www.w3.org/OWL/" rel="noopener">W3C Web Ontology Language</a> provides a formal, logic-based way to represent and reason over this kind of knowledge.</p>
+
+<p>In everyday enterprise architecture, the word is also used more broadly for a governed business model implemented through a knowledge graph or labeled property graph. The distinction matters: a PuppyGraph graph schema can operationalize business concepts and relationships for traversal, but it is not automatically a full OWL reasoner. Choose formal semantics when you need logical inference; choose a property graph when fast relationship queries are the immediate requirement.</p>
+
+<div class="table-wrap"><table class="comparison-table">
+<thead><tr><th>Artifact</th><th>What it describes</th><th>Question it answers</th></tr></thead>
+<tbody>
+<tr><td>Database schema</td><td>Tables, columns, keys and storage types</td><td>How is the data stored?</td></tr>
+<tr><td>Semantic layer</td><td>Business terms, measures and calculation rules</td><td>What does this metric mean?</td></tr>
+<tr><td>Ontology</td><td>Concepts, relationships, hierarchies and constraints</td><td>What exists, and how can it relate?</td></tr>
+<tr><td>Knowledge graph</td><td>Real entities and facts connected through that model</td><td>What do we know about this instance?</td></tr>
+</tbody></table></div>
+
+<h2 id="trend">Why ontology is becoming important again</h2>
+
+<p>The current interest is driven by AI agents moving from demonstrations into operational work. Vector search can find similar passages, but it does not reliably explain that a supplier provides a component used by a product covered by a customer contract. Microsoft’s <a href="https://microsoft.github.io/graphrag/" rel="noopener">GraphRAG</a> work reflects this shift: connected entities and communities help retrieval answer questions that require joining evidence across a corpus.</p>
+
+<p>Another trend is ontology induction. Instead of asking a committee to model an entire company before anybody can query it, tools draft concepts from catalogs, schemas, policies, and documents; domain experts then correct and approve the model. AWS now describes ontology-driven context for agents, human review, MCP access, and virtual knowledge graphs as parts of an incremental enterprise architecture. The useful idea is not automatic truth. It is faster production of a reviewable first draft.</p>
+
+<h2 id="legacy-benefits">How legacy systems benefit</h2>
+
+<p>An ontology creates a stable business interface above unstable technical history. A field called <code>CUST_NO</code> can map to <em>Customer identifier</em>; an order header and line table can become an <em>Order CONTAINS Product</em> relationship. An agent queries the business model rather than guessing joins from abbreviations.</p>
+
+<p>This brings four practical gains. First, teams can connect facts across applications without forcing every system into one canonical schema. Second, relationship paths narrow what an agent is permitted to ask, reducing semantically invalid queries. Third, results become easier to explain because the path from customer to order to supplier is visible. Finally, modernization can proceed incrementally: keep the systems of record, add a read-oriented semantic model, prove value on one workflow, and replace applications only when the business case is clear.</p>
+
+<figure class="article-inline-media diagram-media">
+<div class="diagram-scroll"><img src="/img/blog/ontology-puppygraph-workflow.svg" width="2200" height="1200" loading="lazy" decoding="async" alt="Ontology-driven AI architecture connecting legacy systems to a business ontology, PuppyGraph graph queries, GraphRAG, AI agents, and applications without a second graph data copy"></div>
+<figcaption>The ontology names the business; PuppyGraph maps and queries those relationships over existing data; AI consumes governed paths and evidence.</figcaption>
+</figure>
+
+<h2 id="puppygraph">A PuppyGraph example</h2>
+
+<p>Consider a manufacturer whose ERP exposes product, component, supplier, order, and customer tables through an existing warehouse or PostgreSQL replica. A traditional graph project may copy those records into another database and maintain a synchronization pipeline. <a href="https://www.puppygraph.com/how-it-works" rel="noopener">PuppyGraph separates graph compute from storage</a>: teams connect catalogs, map tables to nodes and directed edges, then query in openCypher or Gremlin while the records remain in their current stores.</p>
+
+<p>The ontology might define <em>Product USES Component</em> and <em>Component SUPPLIED_BY Supplier</em>. A risk agent can then ask which products depend on supplier S42:</p>
+
+<pre><code>MATCH (p:Product)-[:USES]-&gt;(:Component)-[:SUPPLIED_BY]-&gt;(:Supplier {id: "S42"})
+RETURN DISTINCT p.id</code></pre>
+
+<p>The value is not graph syntax alone. The path is a governed statement about the business. PuppyGraph translates the traversal into work against the underlying tables, avoiding a second graph copy and its freshness problem. The same source tables can continue serving SQL workloads. For GraphRAG or an AI agent, the returned path supplies compact, relationship-aware context instead of a large dump of vaguely related rows.</p>
+
+<figure class="article-inline-media">
+<img src="/img/blog/ontology-domain-team.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Domain experts and data engineers reviewing mappings from legacy tables to connected business entities">
+<figcaption>Domain experts still own meaning. AI can propose an ontology, but production use requires review, tests, versioning, and clear accountability.</figcaption>
+</figure>
+
+<h2 id="adoption">A sensible adoption path</h2>
+
+<ol>
+<li><strong>Start with one expensive question.</strong> Supplier impact, customer identity, fraud rings, entitlement checks, and service dependencies are better starting points than “model everything.”</li>
+<li><strong>Define a small vocabulary.</strong> Agree on the entities, relationships, identifiers, and rules needed for that question.</li>
+<li><strong>Map read-only data first.</strong> Connect existing governed tables and preserve their source permissions. Do not let the first agent write back into a legacy transaction system.</li>
+<li><strong>Build evaluation cases.</strong> Record questions with known answers, invalid paths, access restrictions, and edge cases. Test the ontology and query layer together.</li>
+<li><strong>Version the model.</strong> Assign domain owners, review changes, measure rejected queries, and watch for schema drift.</li>
+</ol>
+
+<p>The hardest work is rarely drawing nodes and edges. It is resolving identity, agreeing on language, and deciding which source is authoritative. An ontology makes those decisions explicit; it does not make them disappear.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3>Does an ontology replace a legacy database?</h3>
+<p>No. It adds a semantic model above existing data. The operational system can remain the source of truth while AI and analytical applications use the shared concepts and relationships.</p>
+
+<h3>Is an ontology the same as a knowledge graph?</h3>
+<p>No. The ontology defines the vocabulary and valid structure. A knowledge graph contains the actual entities and facts organized through that model.</p>
+
+<h3>Why use PuppyGraph with legacy data?</h3>
+<p>PuppyGraph can map supported databases, warehouses, and lakehouses into a labeled property graph and execute graph queries in place, avoiding a separate graph data copy and graph-specific ETL pipeline.</p>
+
+<h3>Can AI generate the ontology automatically?</h3>
+<p>AI can draft entities, relationships, and mappings from schemas or documents. Domain experts should still validate definitions, identifiers, permissions, rules, and changes before agents rely on them.</p>
+
+<div class="article-sources">
+<h2>References and further reading</h2>
+<ul>
+<li><a href="https://www.w3.org/OWL/" rel="noopener">W3C: Web Ontology Language</a></li>
+<li><a href="https://microsoft.github.io/graphrag/" rel="noopener">Microsoft: GraphRAG</a></li>
+<li><a href="https://docs.puppygraph.com/" rel="noopener">PuppyGraph documentation</a></li>
+<li><a href="https://www.puppygraph.com/knowledge-graph" rel="noopener">PuppyGraph: Knowledge graph on the lakehouse</a></li>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/semantic-layer-agentic-ai-ontology-reasoning-virtual-knowledge-graph/semantic-layer-agentic-ai-ontology-reasoning-virtual-knowledge-graph.html" rel="noopener">AWS: Semantic layer for agentic AI using ontology</a></li>
+</ul>
+</div>
+HTML;
+
+$ontology_existing = get_page_by_path($ontology_slug, OBJECT, 'post');
+$ontology_post_id = wp_insert_post(wp_slash([
+    'ID' => $ontology_existing ? $ontology_existing->ID : 0,
+    'post_title' => $ontology_title,
+    'post_name' => $ontology_slug,
+    'post_excerpt' => $ontology_excerpt,
+    'post_content' => $ontology_content,
+    'post_status' => 'publish',
+    'post_type' => 'post',
+    'post_author' => 1,
+]), true);
+if (is_wp_error($ontology_post_id)) {
+    fwrite(STDERR, $ontology_post_id->get_error_message() . "\n");
+    exit(1);
+}
+imwasim_set_article_dates((int) $ontology_post_id, '2026-12-19 00:30:00');
+$ontology_category = term_exists('Artificial Intelligence', 'category');
+if (!$ontology_category) {
+    $ontology_category = wp_insert_term('Artificial Intelligence', 'category', ['slug' => 'artificial-intelligence']);
+}
+if (!is_wp_error($ontology_category)) {
+    wp_set_post_categories($ontology_post_id, [(int) $ontology_category['term_id']]);
+}
+wp_set_post_tags($ontology_post_id, ['Ontology in AI', 'Legacy Systems', 'PuppyGraph', 'Knowledge Graph', 'GraphRAG', 'AI Agents', 'Semantic Layer', 'Enterprise AI']);
+update_post_meta($ontology_post_id, 'rank_math_title', 'Ontology in AI for Legacy Systems | Wasim Arshad');
+update_post_meta($ontology_post_id, 'rank_math_description', $ontology_excerpt);
+update_post_meta($ontology_post_id, 'rank_math_focus_keyword', 'ontology in AI');
+
 update_option('blogname', 'Wasim Arshad | Architecture, AI & Engineering Leadership');
 update_option('blogdescription', 'Practical writing about AI agents, software architecture, intelligent automation, and engineering leadership.');
 update_option('timezone_string', 'Asia/Karachi');
@@ -979,3 +1101,4 @@ echo "Seeded article #{$ai_development_post_id}: {$ai_development_title}\n";
 echo "Seeded article #{$testing_post_id}: {$testing_title}\n";
 echo "Seeded article #{$factory_post_id}: {$factory_title}\n";
 echo "Seeded article #{$fable_post_id}: {$fable_title}\n";
+echo "Seeded article #{$ontology_post_id}: {$ontology_title}\n";

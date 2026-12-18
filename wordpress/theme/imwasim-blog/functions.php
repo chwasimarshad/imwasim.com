@@ -34,6 +34,7 @@ function imwasim_document_title(string $title): string {
         'software-testing-strategies' => 'Software Testing Strategies: Practical Guide | Wasim Arshad',
         'what-is-a-software-factory' => 'What Is a Software Factory? Practical Guide | Wasim Arshad',
         'claude-fable-5-2' => 'Claude Fable 5.2: Benchmarks & Comparison | Wasim Arshad',
+        'ontology-in-ai-legacy-systems' => 'Ontology in AI for Legacy Systems | Wasim Arshad',
     ];
     $slug = get_post_field('post_name', get_queried_object_id());
     return $titles[$slug] ?? $title;
@@ -54,6 +55,7 @@ function imwasim_social_meta(): void {
         'software-testing-strategies' => 'https://imwasim.com/img/blog/software-testing-team.webp',
         'what-is-a-software-factory' => 'https://imwasim.com/img/blog/software-factory-team.webp',
         'claude-fable-5-2' => 'https://imwasim.com/img/blog/fable-5-2-orchestration.webp?v=2',
+        'ontology-in-ai-legacy-systems' => 'https://imwasim.com/img/blog/ontology-ai-legacy-systems.webp',
     ];
     $slug = $is_article ? get_post_field('post_name', get_queried_object_id()) : '';
     $image = $article_images[$slug] ?? 'https://imwasim.com/img/muhammad-wasim-arshad-720.webp';
@@ -282,6 +284,12 @@ function imwasim_faq_schema(): void {
             ['@type' => 'Question', 'name' => 'Is Fable 5.2 better than GPT-6 Astra?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Not for every workload. Fable leads several Anthropic-reported tests, while Astra offers its own tool and computer-use ecosystem. The better choice depends on task quality, latency, integration, governance, and cost in your environment.']],
             ['@type' => 'Question', 'name' => 'How much does Fable 5.2 cost?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Standard API pricing is $8 per million input tokens and $40 per million output tokens. Anthropic also offers caching and a faster premium tier.']],
             ['@type' => 'Question', 'name' => 'What is the best use of Fable 5.2?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Its strongest role is high-effort technical work such as architecture analysis, complex debugging, research synthesis, migration planning, scientific reasoning, and orchestrating smaller agents or tools.']],
+        ],
+        'ontology-in-ai-legacy-systems' => [
+            ['@type' => 'Question', 'name' => 'Does an ontology replace a legacy database?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. An ontology adds a semantic model above existing data. The operational system can remain the source of truth while AI and analytical applications use shared concepts and relationships.']],
+            ['@type' => 'Question', 'name' => 'Is an ontology the same as a knowledge graph?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'No. The ontology defines the vocabulary and valid structure. A knowledge graph contains the actual entities and facts organized through that model.']],
+            ['@type' => 'Question', 'name' => 'Why use PuppyGraph with legacy data?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'PuppyGraph can map supported databases, warehouses, and lakehouses into a labeled property graph and execute graph queries in place, avoiding a separate graph data copy and graph-specific ETL pipeline.']],
+            ['@type' => 'Question', 'name' => 'Can AI generate an ontology automatically?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'AI can draft entities, relationships, and mappings from schemas or documents. Domain experts should validate definitions, identifiers, permissions, rules, and changes before agents rely on them.']],
         ],
     ];
     $slug = get_post_field('post_name', get_queried_object_id());

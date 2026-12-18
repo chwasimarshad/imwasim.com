@@ -46,6 +46,12 @@
                 <figcaption>Fable 5.2 is designed for problems where planning, delegation, evidence, and technical judgment matter more than a quick response.</figcaption>
             </figure>
             <nav class="toc" aria-label="Article contents"><strong>In this article</strong><ol><li><a href="#definition">What Fable 5.2 is</a></li><li><a href="#trend">Why it is trending</a></li><li><a href="#process">How it works</a></li><li><a href="#comparison">Model comparison</a></li><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#choice">Which model to choose</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+            <?php elseif (is_single('ontology-in-ai-legacy-systems')) : ?>
+            <figure class="article-lead-media">
+                <img src="/img/blog/ontology-ai-legacy-systems.webp" width="1536" height="1024" alt="Legacy enterprise systems connected to modern AI applications through a semantic knowledge graph" decoding="async" fetchpriority="high">
+                <figcaption>An ontology provides the shared meaning that lets modern AI navigate data created by older systems.</figcaption>
+            </figure>
+            <nav class="toc" aria-label="Article contents"><strong>In this article</strong><ol><li><a href="#definition">What ontology means</a></li><li><a href="#trend">Why it is trending</a></li><li><a href="#legacy-benefits">Legacy-system benefits</a></li><li><a href="#puppygraph">PuppyGraph example</a></li><li><a href="#adoption">Adoption path</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
             <?php endif; ?>
             <div class="article-content"><?php the_content(); ?></div>
         </div>

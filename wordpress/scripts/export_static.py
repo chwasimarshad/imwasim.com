@@ -23,6 +23,7 @@ ARTICLE_SLUGS = (
     "software-testing-strategies",
     "what-is-a-software-factory",
     "claude-fable-5-2",
+    "ontology-in-ai-legacy-systems",
 )
 
 PAGES = {
@@ -157,6 +158,7 @@ def write_support_files() -> None:
 - [Software Testing Strategies: Building Confidence Without Slowing Delivery](https://imwasim.com/blog/software-testing-strategies/): A practical guide to risk-based testing, unit, integration, contract, end-to-end, security, performance, and production verification.
 - [What Is a Software Factory? A Practical Guide to Repeatable Delivery](https://imwasim.com/blog/what-is-a-software-factory/): A practical guide to software factory architecture, reusable delivery paths, platform engineering, automated quality gates, DevSecOps, and measurable feedback.
 - [Claude Fable 5.2: How It Works, Benchmarks and Model Comparison](https://imwasim.com/blog/claude-fable-5-2/): A source-grounded guide to Fable 5.2 architecture, pricing, benchmarks, orchestration, and comparisons with Fable 5.1, GPT-6 Astra, DeepSeek, and Kimi.
+- [Ontology in AI: How Legacy Systems Become Agent-Ready](https://imwasim.com/blog/ontology-in-ai-legacy-systems/): A practical guide to enterprise ontologies, knowledge graphs, GraphRAG, legacy modernization, AI agents, and zero-ETL graph analysis with PuppyGraph.
 """,
         encoding="utf-8",
     )

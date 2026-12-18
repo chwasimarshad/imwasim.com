@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1200" viewBox="0 0 2200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Ontology-driven AI over legacy systems with PuppyGraph</title>
+  <desc id="desc">Legacy databases and warehouses remain systems of record. Their tables are mapped to business concepts and relationships in an ontology. PuppyGraph queries those relationships in place, allowing GraphRAG, AI agents, applications, and analysts to use governed connected context without a second graph data copy.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="#dfe6f0"/></pattern>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#20304a" flood-opacity=".08"/></filter>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#607a9f"/></marker>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#27856e"/></marker>
+    <style>
+      .title{font:800 48px Inter,Arial,sans-serif;fill:#1f2d42;letter-spacing:-1.3px}.subtitle{font:500 23px Inter,Arial,sans-serif;fill:#66748a}.eyebrow{font:800 15px Inter,Arial,sans-serif;fill:#60718a;letter-spacing:2.3px}.heading{font:800 29px Inter,Arial,sans-serif;fill:#243247}.body{font:500 18px Inter,Arial,sans-serif;fill:#5c6a7f}.small{font:700 15px Inter,Arial,sans-serif;fill:#53647e}.card{fill:#fff;stroke:#e2e8f1;stroke-width:2;filter:url(#shadow)}.item{fill:#f7f9fc;stroke:#e1e7f0;stroke-width:2}.flow{fill:none;stroke:#607a9f;stroke-width:4;stroke-linecap:round;marker-end:url(#arrow)}.flow-green{fill:none;stroke:#27856e;stroke-width:4;stroke-linecap:round;marker-end:url(#arrowGreen)}
+    </style>
+  </defs>
+
+  <rect width="2200" height="1200" rx="44" fill="#fbfcff"/>
+  <rect width="2200" height="1200" rx="44" fill="url(#grid)" opacity=".42"/>
+  <circle cx="78" cy="84" r="6" fill="#c9d7eb"/><circle cx="110" cy="84" r="6" fill="#d9cfee"/><circle cx="142" cy="84" r="6" fill="#c9eadf"/>
+  <text class="title" x="100" y="160">How ontology makes legacy data useful to AI</text>
+  <text class="subtitle" x="100" y="205">PuppyGraph adds a governed relationship model and graph query layer while existing systems remain the source of truth</text>
+
+  <path class="flow" d="M528 560H582"/><path class="flow" d="M1018 560H1072"/><path class="flow-green" d="M1508 560H1562"/>
+  <rect x="525" y="515" width="64" height="30" rx="15" fill="#fff" stroke="#dbe3ee"/><text class="small" x="540" y="536">read</text>
+  <rect x="1015" y="515" width="64" height="30" rx="15" fill="#fff" stroke="#dbe3ee"/><text class="small" x="1030" y="536">map</text>
+  <rect x="1503" y="515" width="68" height="30" rx="15" fill="#fff" stroke="#dbe3ee"/><text class="small" x="1517" y="536">query</text>
+
+  <g transform="translate(90 300)">
+    <rect class="card" width="420" height="520" rx="28"/><rect width="420" height="8" rx="4" fill="#7aa7df"/>
+    <text class="eyebrow" x="32" y="55">01 · EXISTING ESTATE</text><text class="heading" x="32" y="102">Legacy systems</text>
+    <text class="body" x="32" y="139">Keep operational data where it is.</text>
+    <g transform="translate(32 174)"><rect class="item" width="356" height="62" rx="15"/><circle cx="31" cy="31" r="12" fill="#608dca"/><text class="small" x="56" y="37">ERP and order tables</text></g>
+    <g transform="translate(32 250)"><rect class="item" width="356" height="62" rx="15"/><circle cx="31" cy="31" r="12" fill="#7c68b5"/><text class="small" x="56" y="37">CRM and customer records</text></g>
+    <g transform="translate(32 326)"><rect class="item" width="356" height="62" rx="15"/><circle cx="31" cy="31" r="12" fill="#27856e"/><text class="small" x="56" y="37">Warehouse and lakehouse</text></g>
+    <g transform="translate(32 402)"><rect class="item" width="356" height="62" rx="15"/><circle cx="31" cy="31" r="12" fill="#c59035"/><text class="small" x="56" y="37">Existing security controls</text></g>
+  </g>
+
+  <g transform="translate(580 300)">
+    <rect class="card" width="420" height="520" rx="28"/><rect width="420" height="8" rx="4" fill="#a99add"/>
+    <text class="eyebrow" x="32" y="55">02 · SEMANTIC MODEL</text><text class="heading" x="32" y="102">Business ontology</text>
+    <text class="body" x="32" y="139">Translate technical schemas into meaning.</text>
+    <g transform="translate(50 190)">
+      <path d="M72 65L170 25M72 65L170 118M170 25L275 70M170 118L275 70" fill="none" stroke="#9a8bcc" stroke-width="4"/>
+      <circle cx="72" cy="65" r="35" fill="#DBEAFE" stroke="#608dca" stroke-width="3"/><circle cx="170" cy="25" r="30" fill="#EDE9FE" stroke="#7c68b5" stroke-width="3"/><circle cx="170" cy="118" r="30" fill="#D1FAE5" stroke="#27856e" stroke-width="3"/><circle cx="275" cy="70" r="35" fill="#FFF1D6" stroke="#c59035" stroke-width="3"/>
+      <text class="small" x="38" y="70">Customer</text><text class="small" x="145" y="30">Order</text><text class="small" x="141" y="123">Product</text><text class="small" x="245" y="75">Supplier</text>
+    </g>
+    <text class="small" x="32" y="379">Defines entities, relationships and rules</text><text class="body" x="32" y="414">PLACED · CONTAINS · SUPPLIED_BY</text>
+    <rect x="32" y="442" width="356" height="46" rx="15" fill="#f7f4ff" stroke="#ddd5f4"/><text class="small" x="53" y="471">Reviewed and versioned by domain owners</text>
+  </g>
+
+  <g transform="translate(1070 300)">
+    <rect class="card" width="420" height="520" rx="28"/><rect width="420" height="8" rx="4" fill="#69b89c"/>
+    <text class="eyebrow" x="32" y="55">03 · GRAPH COMPUTE</text><text class="heading" x="32" y="102">PuppyGraph</text>
+    <text class="body" x="32" y="139">Map tables to nodes and edges.</text>
+    <rect x="32" y="176" width="356" height="78" rx="17" fill="#edf9f5" stroke="#cde9df" stroke-width="2"/><text class="small" x="56" y="208">Graph schema</text><text class="body" x="56" y="235">Logical model over existing tables</text>
+    <rect x="32" y="272" width="356" height="78" rx="17" fill="#edf9f5" stroke="#cde9df" stroke-width="2"/><text class="small" x="56" y="304">Distributed query engine</text><text class="body" x="56" y="331">Plans multi-hop traversals</text>
+    <rect x="32" y="368" width="356" height="78" rx="17" fill="#edf9f5" stroke="#cde9df" stroke-width="2"/><text class="small" x="56" y="400">openCypher · Gremlin</text><text class="body" x="56" y="427">Returns fresh relationship evidence</text>
+    <rect x="32" y="462" width="356" height="38" rx="19" fill="#27856e"/><text x="210" y="487" text-anchor="middle" style="font:800 16px Inter,Arial,sans-serif;fill:#fff">NO SECOND GRAPH DATA COPY</text>
+  </g>
+
+  <g transform="translate(1560 300)">
+    <rect class="card" width="550" height="520" rx="28"/><rect width="550" height="8" rx="4" fill="#e1af55"/>
+    <text class="eyebrow" x="32" y="55">04 · TRUSTED CONSUMERS</text><text class="heading" x="32" y="102">AI and applications</text>
+    <text class="body" x="32" y="139">Use connected context through governed paths.</text>
+    <g transform="translate(32 176)"><rect class="item" width="486" height="82" rx="17"/><circle cx="45" cy="41" r="20" fill="#7c68b5"/><text class="small" x="83" y="35">AI agents and MCP tools</text><text class="body" x="83" y="62">Investigate across named relationships</text></g>
+    <g transform="translate(32 276)"><rect class="item" width="486" height="82" rx="17"/><circle cx="45" cy="41" r="20" fill="#27856e"/><text class="small" x="83" y="35">GraphRAG</text><text class="body" x="83" y="62">Retrieve multi-hop, source-grounded context</text></g>
+    <g transform="translate(32 376)"><rect class="item" width="486" height="82" rx="17"/><circle cx="45" cy="41" r="20" fill="#c59035"/><text class="small" x="83" y="35">Applications and analysts</text><text class="body" x="83" y="62">Query dependencies, risk and impact</text></g>
+  </g>
+
+  <g transform="translate(160 930)"><rect width="1880" height="116" rx="28" fill="#fff" stroke="#dfe6ef" stroke-width="2"/>
+    <text class="eyebrow" x="35" y="42">LEGACY MODERNIZATION WITHOUT A BIG-BANG REWRITE</text>
+    <circle cx="45" cy="78" r="8" fill="#608dca"/><text class="small" x="65" y="84">Shared vocabulary</text>
+    <circle cx="390" cy="78" r="8" fill="#7c68b5"/><text class="small" x="410" y="84">Cross-system identity</text>
+    <circle cx="785" cy="78" r="8" fill="#27856e"/><text class="small" x="805" y="84">Relationship traversal</text>
+    <circle cx="1205" cy="78" r="8" fill="#c59035"/><text class="small" x="1225" y="84">Explainable AI context</text>
+    <circle cx="1600" cy="78" r="8" fill="#bd759d"/><text class="small" x="1620" y="84">Incremental adoption</text>
+  </g>
+</svg>
