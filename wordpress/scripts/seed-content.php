@@ -959,14 +959,14 @@ update_post_meta($fable_post_id, 'rank_math_description', $fable_excerpt);
 update_post_meta($fable_post_id, 'rank_math_focus_keyword', 'Claude Fable 5.2');
 
 $ontology_slug = 'ontology-in-ai-legacy-systems';
-$ontology_title = 'Ontology in AI: How Legacy Systems Become Agent-Ready';
-$ontology_excerpt = 'Learn how ontology in AI gives legacy systems shared meaning, powers GraphRAG and agents, and enables zero-ETL graph analysis with PuppyGraph.';
+$ontology_title = 'Ontology: How Legacy Systems Become Agent-Ready';
+$ontology_excerpt = 'Learn how ontology gives legacy systems shared meaning, powers GraphRAG and agents, and enables zero-ETL graph analysis with PuppyGraph.';
 $ontology_content = <<<'HTML'
 <p>Most legacy systems do not suffer from a shortage of data. They suffer from a shortage of shared meaning. One application calls a company an account, another calls it a customer, and a third stores the same organization as a party. People reconcile those differences from experience. An AI agent sees three unrelated labels unless we give it a reliable map.</p>
 
-<div class="answer-box"><p><strong>Ontology in AI</strong> is an explicit model of the concepts, relationships, rules, and vocabulary in a domain. It tells an AI system what a customer, order, product, supplier, or policy means—and how those things are allowed to connect. For a legacy estate, an ontology can provide this semantic layer without requiring a big-bang application rewrite.</p></div>
+<div class="answer-box"><p><strong>Ontology</strong> is an explicit model of the concepts, relationships, rules, and vocabulary in a domain. It tells an AI system what a customer, order, product, supplier, or policy means—and how those things are allowed to connect. For a legacy estate, an ontology can provide this semantic layer without requiring a big-bang application rewrite.</p></div>
 
-<h2 id="definition">What is an ontology in AI?</h2>
+<h2 id="definition">What is an ontology?</h2>
 
 <p>An ontology describes a domain in machine-readable terms. It may define classes such as <em>Customer</em> and <em>Product</em>, relationships such as <em>PLACED</em> and <em>SUPPLIED_BY</em>, and constraints that distinguish a valid relationship from a plausible-sounding invention. The <a href="https://www.w3.org/OWL/" rel="noopener">W3C Web Ontology Language</a> provides a formal, logic-based way to represent and reason over this kind of knowledge.</p>
 
@@ -1075,10 +1075,10 @@ if (!$ontology_category) {
 if (!is_wp_error($ontology_category)) {
     wp_set_post_categories($ontology_post_id, [(int) $ontology_category['term_id']]);
 }
-wp_set_post_tags($ontology_post_id, ['Ontology in AI', 'Legacy Systems', 'PuppyGraph', 'Knowledge Graph', 'GraphRAG', 'AI Agents', 'Semantic Layer', 'Enterprise AI']);
-update_post_meta($ontology_post_id, 'rank_math_title', 'Ontology in AI for Legacy Systems | Wasim Arshad');
+wp_set_post_tags($ontology_post_id, ['Ontology', 'Legacy Systems', 'PuppyGraph', 'Knowledge Graph', 'GraphRAG', 'AI Agents', 'Semantic Layer', 'Enterprise AI']);
+update_post_meta($ontology_post_id, 'rank_math_title', 'Ontology for Legacy Systems | Wasim Arshad');
 update_post_meta($ontology_post_id, 'rank_math_description', $ontology_excerpt);
-update_post_meta($ontology_post_id, 'rank_math_focus_keyword', 'ontology in AI');
+update_post_meta($ontology_post_id, 'rank_math_focus_keyword', 'ontology');
 
 update_option('blogname', 'Wasim Arshad | Architecture, AI & Engineering Leadership');
 update_option('blogdescription', 'Practical writing about AI agents, software architecture, intelligent automation, and engineering leadership.');

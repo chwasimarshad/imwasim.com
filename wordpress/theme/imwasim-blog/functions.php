@@ -34,7 +34,7 @@ function imwasim_document_title(string $title): string {
         'software-testing-strategies' => 'Software Testing Strategies: Practical Guide | Wasim Arshad',
         'what-is-a-software-factory' => 'What Is a Software Factory? Practical Guide | Wasim Arshad',
         'claude-fable-5-2' => 'Claude Fable 5.2: Benchmarks & Comparison | Wasim Arshad',
-        'ontology-in-ai-legacy-systems' => 'Ontology in AI for Legacy Systems | Wasim Arshad',
+        'ontology-in-ai-legacy-systems' => 'Ontology for Legacy Systems | Wasim Arshad',
     ];
     $slug = get_post_field('post_name', get_queried_object_id());
     return $titles[$slug] ?? $title;
